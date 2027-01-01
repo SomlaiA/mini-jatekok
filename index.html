@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11142a">
+  <title>Mini Játékok</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <button id="back" aria-label="Vissza" hidden>‹</button>
+    <h1 id="title">Menü</h1>
+    <span id="status" hidden></span>
+  </header>
+
+  <main>
+    <section id="menu" class="screen">
+      <div class="grid">
+        <button class="tile main" id="openGames"><span class="icon">🎮</span>Games</button>
+        <button class="tile soon" disabled><span class="icon">⏳</span>Coming soon</button>
+        <button class="tile soon" disabled><span class="icon">⏳</span>Coming soon</button>
+        <button class="tile soon" disabled><span class="icon">⏳</span>Coming soon</button>
+        <button class="tile soon" disabled><span class="icon">⏳</span>Coming soon</button>
+        <button class="tile soon" disabled><span class="icon">⏳</span>Coming soon</button>
+      </div>
+    </section>
+
+    <section id="games" class="screen" hidden>
+      <div class="grid">
+        <button class="tile main" data-game="darts"><span class="icon">🎯</span>Darts</button>
+        <button class="tile main" data-game="amoba"><span class="icon">❌</span>Amőba</button>
+        <button class="tile main" data-game="connect4"><span class="icon">🔴</span>Négy a sorban</button>
+      </div>
+
+      <div class="card">
+        <h2>Játék két telefonon</h2>
+        <div id="lobbyStart">
+          <p>Enélkül egy telefonon, felváltva játszotok.</p>
+          <button class="btn" id="host">Szoba létrehozása</button>
+          <form id="joinForm">
+            <input id="code" inputmode="numeric" maxlength="5" placeholder="5 jegyű kód" autocomplete="off" aria-label="Szobakód">
+            <button class="btn alt">Csatlakozás</button>
+          </form>
+        </div>
+        <div id="lobbyBusy" hidden>
+          <p id="lobbyText"></p>
+          <div id="roomCode" hidden></div>
+          <button class="btn" id="share" hidden>Meghívó link küldése</button>
+          <button class="btn alt" id="leave">Bontás</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="play" class="screen" hidden>
+      <div id="scores">
+        <div class="player p1"><span class="name"></span><b></b></div>
+        <div class="player p2"><span class="name"></span><b></b></div>
+      </div>
+      <p id="message" aria-live="polite"></p>
+      <div id="board"></div>
+      <button class="btn" id="restart">Új játék</button>
+    </section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+  <script src="darts.js"></script>
+  <script src="grid-games.js"></script>
+</body>
+</html>
